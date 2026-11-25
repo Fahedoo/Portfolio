@@ -34,6 +34,8 @@ const projets = order
     }
     return projet;
   })
-  .filter(Boolean);
+  .filter(Boolean)
+  // Les projets `draft: true` restent visibles en local, masqués en prod
+  .filter((projet) => import.meta.env.DEV || !projet.draft);
 
 export default projets;

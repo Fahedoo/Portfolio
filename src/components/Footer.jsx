@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import SectionLink from "./SectionLink";
-import avatar from "../assets/DA/fahed.jpg";
 
 export default function Footer() {
   return (
@@ -9,7 +8,7 @@ export default function Footer() {
         <div className="Footer-grid">
           <div className="Footer-left">
             <div className="Footer-profile">
-              <img src={avatar} alt="Fahed ISMAILI ALAOUI" className="Footer-avatar" />
+              <img src="/DA/fahed.jpg" alt="Fahed ISMAILI ALAOUI" className="Footer-avatar" />
               <div className="Footer-identity">
                 <p className="Footer-name">Fahed <strong>ISMAILI ALAOUI</strong></p>
                 <div className="Footer-badges">

@@ -1,5 +1,4 @@
 import IconButton from "./IconButton";
-import profilePhoto from "../assets/DA/fahed_pp.jpg";
 
 const skills = [
   { href: "https://developer.mozilla.org/fr/docs/Web/HTML", imgSrc: "https://img.icons8.com/color/48/html-5--v1.png", label: "HTML", tooltip: "Langage de structure", bgColorLight: "#ffe5e0", borderColorLight: "#ffbfa3", textColorLight: "#e34c26" },
@@ -8,6 +7,7 @@ const skills = [
   { href: "https://www.php.net/", imgSrc: "https://img.icons8.com/officel/48/php-logo.png", label: "PHP", tooltip: "Back-end serveur", bgColorLight: "#eaeaff", borderColorLight: "#c3c3ff", textColorLight: "#777bb3" },
   { href: "https://www.mysql.com/fr/", imgSrc: "https://img.icons8.com/color/48/mysql-logo.png", label: "SQL", tooltip: "Bases de données", bgColorLight: "#e0f7fa", borderColorLight: "#a3e7ef", textColorLight: "#00758f" },
   { href: "https://react.dev/", imgSrc: "https://img.icons8.com/color/48/react-native.png", label: "React", tooltip: "UI réactive", bgColorLight: "#e0f7ff", borderColorLight: "#a3e7ff", textColorLight: "#54bfddff" },
+  { href: "https://nodejs.org/", imgSrc: "https://img.icons8.com/color/48/nodejs.png", label: "Node.js", tooltip: "Runtime JavaScript", bgColorLight: "#d9f5e5", borderColorLight: "#a8e0c0", textColorLight: "#2b7a2b" },
   { href: "https://www.figma.com/", imgSrc: "https://img.icons8.com/color/48/figma--v1.png", label: "Figma", tooltip: "Design d'interface", bgColorLight: "#f3eaff", borderColorLight: "#d1a3ff", textColorLight: "#a259ff" },
   { href: "https://www.python.org/", imgSrc: "https://img.icons8.com/color/48/python--v1.png", label: "Python", tooltip: "Scripts & data", bgColorLight: "#eafaf1", borderColorLight: "#b3e6d1", textColorLight: "#3776ab" },
   { href: "https://git-scm.com/", imgSrc: "https://img.icons8.com/color/48/git.png", label: "Git", tooltip: "Versioning & collaboration", bgColorLight: "#ffe8e0", borderColorLight: "#ffb39a", textColorLight: "#f05033" },
@@ -24,7 +24,7 @@ export default function AboutBento() {
   return (
     <div className="bento-grid">
       <article className="bento-card bento-profile">
-        <img src={profilePhoto} alt="Fahed ISMAILI ALAOUI" />
+        <img src="/DA/fahed_pp.jpg" alt="Fahed ISMAILI ALAOUI" />
         <div className="bento-profile-info">
           <h3>Fahed ISMAILI ALAOUI</h3>
           <p className="bento-subtitle">Étudiant BUT MMI · Développeur Fullstack</p>
@@ -69,7 +69,7 @@ export default function AboutBento() {
       <article className="bento-card bento-cta">
         <span className="bento-cta-label">Disponibilité</span>
         <p>
-          Alternance · <b>Sept. 2026</b>
+          Alternance · <b>dès maintenant</b>
         </p>
       </article>
 

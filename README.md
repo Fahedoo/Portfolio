@@ -58,7 +58,7 @@ npm run build
 - `src/components/` - Composants réutilisables
 - `src/pages/` - Pages de l'application
 - `src/data/` - Données statiques (projets, tags)
-- `src/assets/` - Images et ressources, aussi placés dans le répertoire `public/`
+- `public/` - Images, polices et fichiers servis tels quels (CV, visuels de projets, portraits)
 
 ## Responsivité
 
