@@ -8,7 +8,10 @@ export default {
   miniature: "/projets/climacarte/climacarte_tn.svg",
   images: [
     "/projets/climacarte/climacarte_tn.svg",
-    // "/projets/climacarte/climacarte_1.png",
+    "/projets/climacarte/climacarte_1.png",
+    "/projets/climacarte/climacarte_2.png",
+    "/projets/climacarte/climacarte_3.png",
+    "/projets/climacarte/climacarte_4.png",
   ],
   contexte: "SAE 303 - BUT MMI",
   duree: "Janvier 2026 - 3 semaines",

@@ -8,8 +8,6 @@ export default {
   miniature: "/projets/portfolio/pf_tn.png",
   images: [
     "/projets/portfolio/pf_tn.png",
-    "/projets/portfolio/pf_1.png",
-    "/projets/portfolio/pf_2.png",
   ],
   contexte: "Projet personnel / vitrine professionnelle.",
   duree: "Été 2025 — en évolution continue",

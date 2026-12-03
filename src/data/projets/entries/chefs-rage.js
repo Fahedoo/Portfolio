@@ -11,6 +11,7 @@ export default {
     "/projets/chefs-rage/chefs-rage_1.png",
     "/projets/chefs-rage/chefs-rage_2.png",
     "/projets/chefs-rage/chefs-rage_3.png",
+    "/projets/chefs-rage/chefs-rage_4.png",
   ],
   contexte: "SAE 402 - BUT MMI",
   duree: "Mars 2026 - 2 semaines",

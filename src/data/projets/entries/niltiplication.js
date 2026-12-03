@@ -8,8 +8,6 @@ export default {
   miniature: "/projets/niltiplication/nilti_tn.png",
   images: [
     "/projets/niltiplication/nilti_tn.png",
-    "/projets/niltiplication/nilti_1.png",
-    "/projets/niltiplication/nilti_2.png",
   ],
   contexte: "SAE 105 / 203 — BUT MMI.",
   duree: "Janvier → Mai 2025",

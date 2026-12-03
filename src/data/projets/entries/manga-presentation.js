@@ -9,7 +9,10 @@ export default {
   images: [
     "/projets/manga-presentation/manga_tn.png",
     "/projets/manga-presentation/manga_1.png",
-    "/projets/manga-presentation/manga_2.png",
+    "/projets/manga-presentation/manga-presentation_1.png",
+    "/projets/manga-presentation/manga-presentation_2.png",
+    "/projets/manga-presentation/manga-presentation_3.png",
+    "/projets/manga-presentation/manga-presentation_4.png",
   ],
   contexte: "Projet universitaire — présentation d'une œuvre.",
   duree: "Janvier → Mai 2025",
