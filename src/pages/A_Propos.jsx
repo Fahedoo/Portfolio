@@ -138,6 +138,18 @@ export default function A_Propos() {
                 textColorDark="#082f49"
               />
               <IconButton
+                href="https://vercel.com/"
+                imgSrc="https://img.icons8.com/ios-filled/50/vercel.png"
+                label="Vercel"
+                tooltip="Déploiement & hébergement"
+                bgColorLight="#ededed"
+                bgColorDark="#000"
+                borderColorLight="#c9c9c9"
+                borderColorDark="#333"
+                textColorLight="#000"
+                textColorDark="#fff"
+              />
+              <IconButton
                 href="https://www.figma.com/"
                 imgSrc="https://img.icons8.com/color/48/figma--v1.png"
                 label="Figma"
