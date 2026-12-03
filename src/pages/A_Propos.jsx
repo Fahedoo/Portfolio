@@ -114,6 +114,30 @@ export default function A_Propos() {
                 textColorDark="#222"
               />
               <IconButton
+                href="https://nextjs.org/"
+                imgSrc="https://img.icons8.com/color/48/nextjs.png"
+                label="Next.js"
+                tooltip="Framework React"
+                bgColorLight="#e8e8e8"
+                bgColorDark="#000"
+                borderColorLight="#c4c4c4"
+                borderColorDark="#333"
+                textColorLight="#111"
+                textColorDark="#fff"
+              />
+              <IconButton
+                href="https://tailwindcss.com/"
+                imgSrc="https://img.icons8.com/color/48/tailwindcss.png"
+                label="Tailwind CSS"
+                tooltip="Framework CSS utilitaire"
+                bgColorLight="#e0f6fe"
+                bgColorDark="#38bdf8"
+                borderColorLight="#a5e3fb"
+                borderColorDark="#0284c7"
+                textColorLight="#0e7490"
+                textColorDark="#082f49"
+              />
+              <IconButton
                 href="https://www.figma.com/"
                 imgSrc="https://img.icons8.com/color/48/figma--v1.png"
                 label="Figma"
