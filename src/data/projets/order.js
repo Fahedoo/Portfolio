@@ -4,6 +4,7 @@
  * Les slugs doivent correspondre aux fichiers dans entries/ et à la propriété slug.
  */
 export default [
+  "mr-box-tea",
   "tradishion",
   "climacarte",
   "chefs-rage",
