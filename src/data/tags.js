@@ -141,6 +141,28 @@ const tags = [
         textColorLight: "#3d5a80",
         textColorDark: "#fff",
         href: "https://fr.wikipedia.org/wiki/Photographie"
+    },
+    {
+        label: "Next.js",
+        imgSrc: "https://img.icons8.com/color/48/nextjs.png",
+        bgColorLight: "#e8e8e8",
+        bgColorDark: "#000",
+        borderColorLight: "#c4c4c4",
+        borderColorDark: "#333",
+        textColorLight: "#111",
+        textColorDark: "#fff",
+        href: "https://nextjs.org/"
+    },
+    {
+        label: "Tailwind CSS",
+        imgSrc: "https://img.icons8.com/color/48/tailwindcss.png",
+        bgColorLight: "#e0f6fe",
+        bgColorDark: "#38bdf8",
+        borderColorLight: "#a5e3fb",
+        borderColorDark: "#0284c7",
+        textColorLight: "#0e7490",
+        textColorDark: "#082f49",
+        href: "https://tailwindcss.com/"
     }
 ];
 
