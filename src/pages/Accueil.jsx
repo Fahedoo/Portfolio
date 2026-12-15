@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import SectionLink from "../components/SectionLink";
-import { scrollToSection } from "../utils/scrollToSection";
+import { scrollToSection, prefersReducedMotion } from "../utils/scrollToSection";
 import SiteNav from "../components/SiteNav";
 import AboutBento from "../components/AboutBento";
 import ProjetsList from "../components/ProjetsList";
@@ -92,7 +92,7 @@ export default function Accueil() {
   }, [menuOpen]);
 
   const scrollToTop = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }, []);
 
   const closeMenuOnLink = (e) => {

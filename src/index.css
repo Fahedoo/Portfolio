@@ -2088,3 +2088,74 @@ img, video, canvas, svg {
 
   .legal-opaque { padding: 22px 18px; }
 }
+
+/* ==========================================================================
+   PHASE 5 — Mouvement (léger) & accessibilité
+   ========================================================================== */
+
+/* Apparition au scroll : l'état masqué n'existe que si le JS est actif (html.js).
+   Animation en `backwards` pour rendre la main aux transforms de survol ensuite. */
+html.js [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+html.js [data-reveal].is-revealed {
+  animation: reveal-up 450ms ease-out var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  html.js [data-reveal]:not(.is-revealed) {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Pas de déplacement au survol / à l'appui (les couleurs changent toujours) */
+  .btn:hover,
+  .btn:active,
+  .card:hover,
+  .projet-card--hovered,
+  .projet-card:hover .projet-thumbnail,
+  .projet-card--hovered .projet-thumbnail,
+  .IconButton:hover,
+  .platform:hover,
+  .site-nav-back a:hover,
+  .site-nav-back a:active,
+  .hero-signature:hover,
+  .hero-burger:active,
+  .carousel-nav:hover,
+  .carousel-nav:active,
+  .carousel-btn:hover,
+  .carousel-btn:active,
+  .carousel-lightbox-nav:hover,
+  .carousel-lightbox-nav:active,
+  .carousel-lightbox-close:hover,
+  .carousel-lightbox-close:active {
+    transform: none;
+  }
+
+  .IconButton[data-tooltip]::after { transform: translateX(-50%); }
+}
