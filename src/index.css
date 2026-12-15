@@ -1,59 +1,119 @@
 /* ==========================================================================
-   Design system — portfolio sobre, moderne (blanc, violet, rose)
+   Design system — « Internet d'hier, projets d'aujourd'hui »
+   Contours encre, ombres dures décalées, boutons jelly, fenêtres d'OS,
+   étiquettes pixel. Polices auto-hébergées (cf. src/main.jsx).
    ========================================================================== */
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
 :root {
-  /* Typographie */
-  --font-heading: 'Bebas Neue', Impact, system-ui, sans-serif;
-  --font-body: 'Satoshi', system-ui, sans-serif;
+  /* --- Polices --- */
+  --font-heading: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-pixel: 'Silkscreen', ui-monospace, monospace;
   --font-mono: var(--font-body);
-  /* Alias rétrocompatibles (utilisés dans le CSS existant) */
   --font-display: var(--font-heading);
   --font-sans: var(--font-body);
 
-  --color-bg: #faf9fc;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f8f6ff;
-  --color-surface-accent: #f3efff;
-  --color-border: #ebe6f5;
-  --color-border-accent: #ddd6fe;
+  /* --- Neutres --- */
+  --ink: #1a1625;            /* texte + tous les contours */
+  --paper: #faf9fc;          /* fond de page */
+  --white: #ffffff;
+  --text-muted: #64607a;
 
-  --color-text: #1a1625;
-  --color-text-muted: #64607a;
-  --color-text-light: #9490a8;
+  /* --- Violets --- */
+  --violet: #7c3aed;
+  --violet-soft: #8b5cf6;
+  --violet-light: #c4b5fd;
+  --lilac: #e9d5ff;
+  --violet-deep: #4a1d96;
+  --leopard-base: #b88be6;   /* réservé au futur motif */
+  --hero-bg: linear-gradient(180deg, #9364d7 0%, #8352ca 100%);
 
-  --color-primary: #7c3aed;
-  --color-primary-dark: #5b21b6;
-  --color-primary-light: #a78bfa;
-  --color-pink: #ec4899;
-  --color-pink-light: #f472b6;
+  /* --- Accents pop --- */
+  --pink: #ff7ac8;
+  --pink-soft: #ff9bd0;
+  --sky: #7ce0ff;
+  --yellow: #ffd23f;
+  --yellow-soft: #ffe27a;
+  --green: #b8f06a;
+  --online: #22c55e;
 
-  --gradient-brand: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
-  --gradient-soft: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);
+  /* --- Tags --- */
+  --tag-peach: #ffd0b8;
+  --tag-blue: #bfd8ff;
+  --tag-mauve: #d6c9ff;
+  --tag-gray: #e5e7eb;
+  --field-inner: #ece6fb;
 
-  --shadow-sm: 0 1px 3px rgba(91, 33, 182, 0.06);
-  --shadow-md: 0 4px 20px rgba(91, 33, 182, 0.08);
-  --shadow-lg: 0 12px 40px rgba(91, 33, 182, 0.1);
+  /* --- Rayons --- */
+  --r-field: 10px;
+  --r-tag: 8px;
+  --r-window: 14px;
+  --r-card: 18px;
+  --r-block: 20px;
+  --r-pill: 999px;
 
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.25rem;
-  --radius-full: 9999px;
+  /* --- Traits --- */
+  --stroke: 2px;
+  --stroke-thick: 3px;
 
+  /* --- Ombres dures (jamais de flou) --- */
+  --sh-ink-3: 3px 3px 0 var(--ink);
+  --sh-ink-4: 4px 4px 0 var(--ink);
+  --sh-ink-5: 5px 5px 0 var(--ink);
+  --sh-ink-6: 6px 6px 0 var(--ink);
+  --sh-violet-6: 6px 6px 0 var(--violet);
+  --sh-violet-8: 8px 8px 0 var(--violet);
+  --sh-pink-6: 6px 6px 0 var(--pink);
+  --sh-sky-6: 6px 6px 0 var(--sky);
+
+  /* --- Dégradés --- */
+  --grad-jelly: linear-gradient(180deg, #d2b8ff 0%, #8b5cf6 48%, #6d28d9 52%, #8b5cf6 100%);
+  --grad-window: linear-gradient(180deg, #c4b5fd 0%, #7c3aed 100%);
+
+  /* --- Espacements --- */
+  --space-xs: 6px;
+  --space-s: 12px;
+  --space-m: 22px;
+  --space-l: 48px;
+  --page-margin: 48px;
+  --container: 1200px;
+
+  /* --- Alias rétrocompatibles --- */
+  --color-bg: var(--paper);
+  --color-surface: var(--white);
+  --color-surface-muted: #f6f3fd;
+  --color-surface-accent: var(--lilac);
+  --color-border: #e4ddf3;          /* séparateurs fins uniquement */
+  --color-border-accent: var(--violet-light);
+  --color-text: var(--ink);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--violet);
+  --color-primary-dark: var(--violet-deep);
+  --color-primary-light: var(--violet-light);
+  --color-pink: var(--pink);
+  --color-pink-light: var(--pink-soft);
+  --radius-sm: var(--r-tag);
+  --radius-md: var(--r-window);
+  --radius-lg: var(--r-card);
+  --radius-xl: var(--r-block);
+  --radius-full: var(--r-pill);
+
+  /* --- Échelle typographique --- */
+  --fs-h1: clamp(2.875rem, 2.2rem + 3.6vw, 4.875rem);
+  --fs-h2: clamp(1.75rem, 1.5rem + 1.1vw, 2.25rem);
+  --fs-body: 0.9375rem;
   --text-xs: 0.75rem;
   --text-sm: 0.8125rem;
-  --text-base: 0.875rem;
+  --text-base: 0.9375rem;
   --text-md: 0.9375rem;
   --text-lg: 1.0625rem;
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
-  --text-3xl: clamp(1.75rem, 4vw, 2.25rem);
+  --text-3xl: var(--fs-h2);
+}
 
-  --space-section: clamp(3rem, 7vw, 5rem);
-  --container: min(1120px, 92vw);
+@media (max-width: 767.98px) {
+  :root { --page-margin: 20px; }
 }
 
 /* ==========================================================================
@@ -69,55 +129,54 @@ html {
   scroll-behavior: smooth;
   height: 100%;
   scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE / Edge legacy */
-}
-
-html::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Edge */
-}
-
-body {
-  min-height: 100vh;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-body::-webkit-scrollbar {
-  display: none;
+html::-webkit-scrollbar { display: none; }
+
+body {
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image: radial-gradient(#d9ccff 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--yellow-soft);
+  color: var(--ink);
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  letter-spacing: 0.04em;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
-p,
-span,
-a,
-button,
-label,
-input,
-textarea,
-select {
-  font-family: var(--font-body);
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
 }
 
-code,
-pre,
-kbd,
-samp {
-  font-family: var(--font-mono);
-}
+a { color: inherit; }
 
 img, video, canvas, svg {
   max-width: 100%;
   height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
 }
 
 #root {
@@ -132,40 +191,20 @@ img, video, canvas, svg {
   width: 100%;
 }
 
-.AppMain {
-  flex: 1 0 auto;
+.AppMain { flex: 1 0 auto; }
+
+/* Étiquette pixel — toujours en MAJUSCULES, jamais pour du texte courant */
+.pixel {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
 }
 
 /* ==========================================================================
-   Typographie — utilitaires
-   ========================================================================== */
-.font-heading {
-  font-family: var(--font-heading) !important;
-}
-
-.font-body {
-  font-family: var(--font-body) !important;
-}
-
-.font-mono {
-  font-family: var(--font-mono) !important;
-}
-
-/* Tags / métadonnées → même police que le corps */
-.tag,
-.projet-modal-tag,
-.projet-date,
-.bento-subtitle,
-.bento-cta-label,
-.carousel-counter,
-.filtrage-type-label,
-.filtrage-tags-label,
-.filtrage-tag {
-  font-family: var(--font-body);
-}
-
-/* ==========================================================================
-   Typographie partagée
+   Typographie partagée — titres de section alignés à gauche
    ========================================================================== */
 .page-title,
 .spa-section h2,
@@ -174,19 +213,12 @@ img, video, canvas, svg {
 .Contact h1,
 .Legal h1 {
   font-family: var(--font-heading);
-  font-size: var(--text-3xl);
-  font-weight: 700;
-  color: var(--color-text);
-  text-align: center;
-  margin-bottom: 1.5rem;
-  letter-spacing: 0.06em;
-}
-
-.text-gradient {
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+  text-align: left;
+  margin-bottom: 1.75rem;
 }
 
 /* ==========================================================================
