@@ -1,8 +1,10 @@
+// Palette unique des tags : `bgColorLight` sert aux tags des cartes projet ET
+// à la liste « Compétences ». Texte et bordure sont toujours à l'encre (CSS).
 const tags = [
     {
         label: "HTML",
         imgSrc: "https://img.icons8.com/color/48/html-5--v1.png",
-        bgColorLight: "#ffd6cc",
+        bgColorLight: "#ffd0b8",
         bgColorDark: "#e34c26",
         borderColorLight: "#ffaf94",
         borderColorDark: "#b23c17",
@@ -13,7 +15,7 @@ const tags = [
     {
         label: "CSS",
         imgSrc: "https://img.icons8.com/color/48/css3.png",
-        bgColorLight: "#cddfff",
+        bgColorLight: "#bfd8ff",
         bgColorDark: "#264de4",
         borderColorLight: "#91bfff",
         borderColorDark: "#1939a3",
@@ -24,7 +26,7 @@ const tags = [
     {
         label: "JavaScript",
         imgSrc: "https://img.icons8.com/color/48/javascript--v1.png",
-        bgColorLight: "#fff7cc",
+        bgColorLight: "#ffe27a",
         bgColorDark: "#f7df1e",
         borderColorLight: "#ffe68f",
         borderColorDark: "#bfa900",
@@ -35,7 +37,7 @@ const tags = [
     {
         label: "PHP",
         imgSrc: "https://img.icons8.com/officel/48/php-logo.png",
-        bgColorLight: "#d9d9ff",
+        bgColorLight: "#d6c9ff",
         bgColorDark: "#777bb3",
         borderColorLight: "#b3b3ff",
         borderColorDark: "#4f537b",
@@ -46,7 +48,7 @@ const tags = [
     {
         label: "SQL",
         imgSrc: "https://img.icons8.com/color/48/mysql-logo.png",
-        bgColorLight: "#cceff2",
+        bgColorLight: "#7ce0ff",
         bgColorDark: "#00758f",
         borderColorLight: "#91d9e3",
         borderColorDark: "#00566b",
@@ -57,7 +59,7 @@ const tags = [
     {
         label: "React",
         imgSrc: "https://img.icons8.com/color/48/react-native.png",
-        bgColorLight: "#ccefff",
+        bgColorLight: "#a5f3fc",
         bgColorDark: "#61dafb",
         borderColorLight: "#91d9ff",
         borderColorDark: "#21a1c4",
@@ -68,7 +70,7 @@ const tags = [
     {
         label: "Python",
         imgSrc: "https://img.icons8.com/color/48/python--v1.png",
-        bgColorLight: "#d9f2e6",
+        bgColorLight: "#bfe3ff",
         bgColorDark: "#3776ab",
         borderColorLight: "#a3d6bf",
         borderColorDark: "#234567",
@@ -79,7 +81,7 @@ const tags = [
     {
         label: "CMS",
         imgSrc: "https://img.icons8.com/color/48/cms.png",
-        bgColorLight: "#f0e6ff",
+        bgColorLight: "#e9d5ff",
         bgColorDark: "#5a2db3",
         borderColorLight: "#d8bfff",
         borderColorDark: "#3f167a",
@@ -90,7 +92,7 @@ const tags = [
     {
         label: "Figma",
         imgSrc: "https://img.icons8.com/color/48/figma--v1.png",
-        bgColorLight: "#e9d9ff",
+        bgColorLight: "#f5d0fe",
         bgColorDark: "#a259ff",
         borderColorLight: "#c89aff",
         borderColorDark: "#6c1aff",
@@ -101,7 +103,7 @@ const tags = [
     {
         label: "Vidéo",
         imgSrc: "https://img.icons8.com/color/48/video.png",
-        bgColorLight: "#fff0d9",
+        bgColorLight: "#ffd9a8",
         bgColorDark: "#ff6b00",
         borderColorLight: "#ffd6a3",
         borderColorDark: "#cc5200",
@@ -112,7 +114,7 @@ const tags = [
     {
         label: "Node.js",
         imgSrc: "https://img.icons8.com/color/48/nodejs.png",
-        bgColorLight: "#d9f5e5",
+        bgColorLight: "#b8f06a",
         bgColorDark: "#339933",
         borderColorLight: "#a8e0c0",
         borderColorDark: "#226622",
@@ -123,7 +125,7 @@ const tags = [
     {
         label: "Rust",
         imgSrc: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg",
-        bgColorLight: "#f0e6de",
+        bgColorLight: "#f3d3bd",
         bgColorDark: "#dea584",
         borderColorLight: "#e0c4b0",
         borderColorDark: "#b8734a",
@@ -134,7 +136,7 @@ const tags = [
     {
         label: "Photo",
         imgSrc: "https://img.icons8.com/color/48/camera--v1.png",
-        bgColorLight: "#e8eef5",
+        bgColorLight: "#dbe6f3",
         bgColorDark: "#4a6fa5",
         borderColorLight: "#c5d4e8",
         borderColorDark: "#345078",
@@ -145,7 +147,7 @@ const tags = [
     {
         label: "Next.js",
         imgSrc: "https://img.icons8.com/color/48/nextjs.png",
-        bgColorLight: "#e8e8e8",
+        bgColorLight: "#e5e7eb",
         bgColorDark: "#000",
         borderColorLight: "#c4c4c4",
         borderColorDark: "#333",
@@ -156,13 +158,46 @@ const tags = [
     {
         label: "Tailwind CSS",
         imgSrc: "https://img.icons8.com/color/48/tailwindcss.png",
-        bgColorLight: "#e0f6fe",
+        bgColorLight: "#7ce0ff",
         bgColorDark: "#38bdf8",
         borderColorLight: "#a5e3fb",
         borderColorDark: "#0284c7",
         textColorLight: "#0e7490",
         textColorDark: "#082f49",
         href: "https://tailwindcss.com/"
+    },
+    {
+        label: "Git",
+        imgSrc: "https://img.icons8.com/color/48/git.png",
+        bgColorLight: "#ffc9a8",
+        bgColorDark: "#f05033",
+        borderColorLight: "#1a1625",
+        borderColorDark: "#b23c17",
+        textColorLight: "#1a1625",
+        textColorDark: "#fff",
+        href: "https://git-scm.com/"
+    },
+    {
+        label: "Notion",
+        imgSrc: "https://img.icons8.com/color/48/notion.png",
+        bgColorLight: "#f3f4f6",
+        bgColorDark: "#37352f",
+        borderColorLight: "#1a1625",
+        borderColorDark: "#111",
+        textColorLight: "#1a1625",
+        textColorDark: "#fff",
+        href: "https://www.notion.so/"
+    },
+    {
+        label: "Vercel",
+        imgSrc: "https://img.icons8.com/ios-filled/50/vercel.png",
+        bgColorLight: "#e5e7eb",
+        bgColorDark: "#000",
+        borderColorLight: "#1a1625",
+        borderColorDark: "#333",
+        textColorLight: "#1a1625",
+        textColorDark: "#fff",
+        href: "https://vercel.com/"
     }
 ];
 
