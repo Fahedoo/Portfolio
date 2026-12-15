@@ -146,7 +146,7 @@ const tags = [
     },
     {
         label: "Next.js",
-        imgSrc: "https://img.icons8.com/color/48/nextjs.png",
+        imgSrc: "https://img.icons8.com/fluent/48/nextjs.png",
         bgColorLight: "#e5e7eb",
         bgColorDark: "#000",
         borderColorLight: "#c4c4c4",

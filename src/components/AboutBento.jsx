@@ -92,7 +92,7 @@ export default function AboutBento() {
             <span>Stage</span>
             <span>dès maintenant</span>
           </p>
-          <p className="bento-cta-sub">Alternance possible</p>
+          <p className="bento-cta-sub">Alterné possible</p>
         </article>
       </div>
 
