@@ -3,7 +3,7 @@ import ProjetsList from "../components/ProjetsList";
 
 export default function Projets() {
   return (
-    <div className="Projets">
+    <div className="Projets page">
       <SiteNav retour="/" />
       <h1>Tous les projets</h1>
       <p className="projets-page-intro">

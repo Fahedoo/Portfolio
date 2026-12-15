@@ -1,11 +1,9 @@
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useRef } from "react";
 import Carousel from "./Carousel";
+import Tag from "./Tag";
 
-const IconClose = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
-    <path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z" />
-  </svg>
-);
+const FOCUSABLE =
+  'a[href], button:not([disabled]), textarea, input, select, iframe, video[controls], [tabindex]:not([tabindex="-1"])';
 
 const IconLink = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
@@ -32,7 +30,7 @@ const IconFigma = () => (
 function InfoBlock({ title, children }) {
   return (
     <div className="projet-modal-info">
-      <div className="projet-modal-section-title">{title}</div>
+      <h3 className="projet-modal-section-title">{title}</h3>
       {children}
     </div>
   );
@@ -40,20 +38,44 @@ function InfoBlock({ title, children }) {
 
 export default function ProjetModal({ projet, onClose }) {
   const handleClose = useCallback(() => onClose(), [onClose]);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
     if (!projet) return;
+    const previouslyFocused = document.activeElement;
 
     const onKeyDown = (e) => {
-      if (e.key === "Escape") handleClose();
+      if (e.key === "Escape") {
+        handleClose();
+        return;
+      }
+      // Focus-trap (sauf si la lightbox du carousel est ouverte par-dessus)
+      if (e.key !== "Tab" || document.querySelector(".carousel-lightbox")) return;
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      const items = Array.from(dialog.querySelectorAll(FOCUSABLE)).filter(
+        (el) => el.offsetParent !== null || el === document.activeElement
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
     };
 
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
+    dialogRef.current?.querySelector(".projet-modal-close")?.focus();
 
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
+      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
     };
   }, [projet, handleClose]);
 
@@ -63,22 +85,30 @@ export default function ProjetModal({ projet, onClose }) {
   const resume = projet.resume ?? [];
 
   return (
-    <div
-      className="projet-modal-overlay"
-      onClick={handleClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="projet-modal-title"
-    >
-      <div className="projet-modal" onClick={(e) => e.stopPropagation()}>
-        <button
-          type="button"
-          className="projet-modal-close"
-          onClick={handleClose}
-          aria-label="Fermer"
-        >
-          <IconClose />
-        </button>
+    <div className="projet-modal-overlay" onClick={handleClose}>
+      <div
+        ref={dialogRef}
+        className="projet-modal window"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="projet-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="window-bar">
+          <span className="window-title">PROJET.EXE</span>
+          <span className="window-controls">
+            <span aria-hidden="true">_</span>
+            <span aria-hidden="true">□</span>
+            <button
+              type="button"
+              className="projet-modal-close"
+              onClick={handleClose}
+              aria-label="Fermer"
+            >
+              ×
+            </button>
+          </span>
+        </div>
 
         <div className="projet-modal-layout">
           <div className="projet-modal-media">
@@ -96,7 +126,7 @@ export default function ProjetModal({ projet, onClose }) {
                   <p className="projet-modal-desc">
                     {projet.contexte}
                     {projet.duree && (
-                      <span className="projet-modal-duree">⏳ Durée : {projet.duree}</span>
+                      <span className="projet-modal-duree">Durée : {projet.duree}</span>
                     )}
                   </p>
                 </InfoBlock>
@@ -110,12 +140,14 @@ export default function ProjetModal({ projet, onClose }) {
 
               <InfoBlock title="Outils & Technologies">
                 <div className="projet-modal-tags">
-                  <span className="projet-modal-tag projet-modal-tag--type">{typeLabel}</span>
+                  <span className="badge projet-modal-type">{typeLabel}</span>
                   {projet.tags.map((tag) => (
-                    <span key={tag.label} className="projet-modal-tag">
-                      {tag.imgSrc && <img src={tag.imgSrc} alt="" />}
-                      {tag.label}
-                    </span>
+                    <Tag
+                      key={tag.label}
+                      imgSrc={tag.imgSrc}
+                      label={tag.label}
+                      bgColorLight={tag.bgColorLight}
+                    />
                   ))}
                 </div>
 
@@ -126,7 +158,7 @@ export default function ProjetModal({ projet, onClose }) {
                         href={projet.lien}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="projet-modal-cta"
+                        className="btn btn--m btn--jelly projet-modal-cta"
                       >
                         <IconLink />
                         {projet.lienLabel || "Accéder au projet"}
@@ -137,7 +169,7 @@ export default function ProjetModal({ projet, onClose }) {
                         href={projet.lienRepo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="projet-modal-cta projet-modal-cta--repo"
+                        className="btn btn--m btn--white projet-modal-cta projet-modal-cta--repo"
                       >
                         <IconGithub />
                         {projet.lienRepoLabel || "Voir le répertoire"}
@@ -148,7 +180,7 @@ export default function ProjetModal({ projet, onClose }) {
                         href={projet.lienFigma}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="projet-modal-cta projet-modal-cta--figma"
+                        className="btn btn--m btn--white projet-modal-cta projet-modal-cta--figma"
                       >
                         <IconFigma />
                         {projet.lienFigmaLabel || "Voir le design"}

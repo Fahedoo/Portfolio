@@ -2,7 +2,7 @@ import SiteNav from "../components/SiteNav";
 
 export default function MentionsLegales() {
   return (
-    <div className="Legal">
+    <div className="Legal page">
       <h1>Mentions légales</h1>
       <SiteNav retour={true} />
       <div className="legal-opaque">

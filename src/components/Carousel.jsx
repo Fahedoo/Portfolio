@@ -137,7 +137,7 @@ export default function Carousel({ images, alt, variant = "default" }) {
               onClick={prev}
               aria-label="Image précédente"
             >
-              ‹
+              <IconPrev />
             </button>
             <button
               type="button"
@@ -145,7 +145,7 @@ export default function Carousel({ images, alt, variant = "default" }) {
               onClick={next}
               aria-label="Image suivante"
             >
-              ›
+              <IconNext />
             </button>
           </>
         )}
@@ -157,7 +157,7 @@ export default function Carousel({ images, alt, variant = "default" }) {
             <button type="button" className="carousel-btn" onClick={prev} aria-label="Image précédente">
               <IconPrev />
             </button>
-            <span className="carousel-counter" aria-live="polite">
+            <span className="badge carousel-counter" aria-live="polite">
               {index + 1} / {total}
             </span>
             <button type="button" className="carousel-btn" onClick={next} aria-label="Image suivante">
@@ -166,7 +166,7 @@ export default function Carousel({ images, alt, variant = "default" }) {
           </div>
         ) : (
           <div className="carousel-controls carousel-controls--solo">
-            <span className="carousel-counter">1 / 1</span>
+            <span className="badge carousel-counter">1 / 1</span>
           </div>
         )
       ) : (
@@ -245,7 +245,7 @@ export default function Carousel({ images, alt, variant = "default" }) {
               />
             )}
             {total > 1 && (
-              <span className="carousel-lightbox-counter" aria-live="polite">
+              <span className="badge carousel-lightbox-counter" aria-live="polite">
                 {index + 1} / {total}
               </span>
             )}

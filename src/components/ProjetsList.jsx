@@ -219,6 +219,7 @@ export default function ProjetsList({ limit, showFilters = true }) {
             id="filtrageBar"
             className={`filtrage-collapsible${filtreOuvert ? " open" : ""}`}
           >
+            <div className="filtrage-collapsible-inner">
             <div className="filtrage-bar">
               <span className="filtrage-bar-title">Filtres</span>
               <div className="filtrage-type-row">
@@ -263,6 +264,7 @@ export default function ProjetsList({ limit, showFilters = true }) {
                   })}
                 </div>
               </div>
+            </div>
             </div>
           </div>
         </>
