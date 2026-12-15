@@ -2,6 +2,7 @@ import { useState, useRef, useLayoutEffect } from "react";
 import projets from "../data/projets";
 import Tag from "./Tag";
 import ProjetModal from "./ProjetModal";
+import tagsLib from "../data/tags";
 
 const typesProjet = [
   { value: "", label: "Tous" },
@@ -57,7 +58,6 @@ function TagsRow({ tags, expanded }) {
     // Premier rendu : tous visibles → on mesure
     measure();
     return () => ro.disconnect();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tags]);
 
   // Quand visibleCount repasse à null (resize), re-mesurer au prochain paint
@@ -120,9 +120,6 @@ function TagsRow({ tags, expanded }) {
                 imgSrc={tag.imgSrc}
                 label={tag.label}
                 bgColorLight={tag.bgColorLight}
-                borderColorLight={tag.borderColorLight}
-                textColorLight={tag.textColorLight}
-                size="small"
               />
             </span>
           );
@@ -137,21 +134,28 @@ function TagsRow({ tags, expanded }) {
 
 function ProjetCard({ projet, onSelect }) {
   const [hovered, setHovered] = useState(false);
+  const [imgError, setImgError] = useState(false);
+  const showImg = projet.miniature && !imgError;
 
   return (
     <button
       type="button"
-      className={`projet-card${hovered ? " projet-card--hovered" : ""}`}
+      className={`projet-card card${hovered ? " projet-card--hovered" : ""}`}
       onClick={() => onSelect(projet)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       <div className="projet-card-media">
-        <img
-          src={projet.miniature}
-          alt=""
-          className="projet-thumbnail"
-        />
+        {showImg && (
+          <img
+            src={projet.miniature}
+            alt=""
+            className="projet-thumbnail"
+            loading="lazy"
+            decoding="async"
+            onError={() => setImgError(true)}
+          />
+        )}
       </div>
       <div className="projet-card-body">
         <div className="projet-card-meta">
@@ -203,7 +207,7 @@ export default function ProjetsList({ limit, showFilters = true }) {
         <>
           <button
             type="button"
-            className="filtrage-toggle"
+            className="btn btn--m btn--white filtrage-toggle"
             onClick={() => setFiltreOuvert((o) => !o)}
             aria-expanded={filtreOuvert}
             aria-controls="filtrageBar"
@@ -216,6 +220,7 @@ export default function ProjetsList({ limit, showFilters = true }) {
             className={`filtrage-collapsible${filtreOuvert ? " open" : ""}`}
           >
             <div className="filtrage-bar">
+              <span className="filtrage-bar-title">Filtres</span>
               <div className="filtrage-type-row">
                 <span className="filtrage-type-label">Type :</span>
                 {typesProjet.map((type) => (
@@ -234,21 +239,28 @@ export default function ProjetsList({ limit, showFilters = true }) {
               <div className="filtrage-tags-row">
                 <span className="filtrage-tags-label">Tags :</span>
                 <div className="filtrage-tags-list">
-                  {allTags.map((tag) => (
+                  {allTags.map((tag) => {
+                    const meta = tagsLib.find((t) => t.label === tag);
+                    const selected = filtreTags.includes(tag);
+                    return (
                     <button
                       key={tag}
                       type="button"
-                      className={`filtrage-tag${filtreTags.includes(tag) ? " selected" : ""}`}
+                      className={`IconButton filtrage-tag${selected ? " selected" : ""}`}
+                      style={meta?.bgColorLight ? { "--tag-bg": meta.bgColorLight } : undefined}
+                      aria-pressed={selected}
                       onClick={() => toggleTag(tag)}
                     >
+                      {meta?.imgSrc && <img src={meta.imgSrc} alt="" width={16} height={16} loading="lazy" />}
                       {tag}
                       {filtreTags.includes(tag) && (
-                        <span className="filtrage-tag-remove" title="Retirer ce tag">
+                        <span className="filtrage-tag-remove" aria-hidden="true">
                           ×
                         </span>
                       )}
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>

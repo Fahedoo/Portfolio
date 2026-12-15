@@ -6,15 +6,17 @@ import SiteNav from "../components/SiteNav";
 import AboutBento from "../components/AboutBento";
 import ProjetsList from "../components/ProjetsList";
 import ContactForm from "../components/ContactForm";
+import ContactPlatforms from "../components/ContactPlatforms";
 import Footer from "../components/Footer";
-import Iridescence from "../components/Iridescence";
-import GradientText from "../components/GradientText";
+import Signature from "../components/Signature";
+import Window from "../components/Window";
+import useReveal from "../utils/useReveal";
 
 const PREVIEW_COUNT = 3;
 
 const NAV_LINKS = [
-  { section: "#apropos", name: "À propos" },
   { section: "#projets", name: "Projets" },
+  { section: "#apropos", name: "À propos" },
   { section: "#contact", name: "Contact" },
 ];
 
@@ -22,8 +24,13 @@ export default function Accueil() {
   const location = useLocation();
   const navigate = useNavigate();
   const heroRef = useRef(null);
+  const menuRef = useRef(null);
+  const burgerRef = useRef(null);
   const [navVisible, setNavVisible] = useState(false);
   const [showBackTop, setShowBackTop] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useReveal();
 
   useEffect(() => {
     const scrollTo = location.state?.scrollTo;
@@ -59,117 +66,174 @@ export default function Accueil() {
     return () => observer.disconnect();
   }, []);
 
+  // Menu burger (mobile) : Escape, clic extérieur, focus sur le 1er lien
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        burgerRef.current?.focus();
+      }
+    };
+    const onPointerDown = (e) => {
+      if (menuRef.current?.contains(e.target) || burgerRef.current?.contains(e.target)) return;
+      setMenuOpen(false);
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    menuRef.current?.querySelector("a")?.focus();
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
+
   const scrollToTop = useCallback(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
+  const closeMenuOnLink = (e) => {
+    if (e.target.closest("a")) setMenuOpen(false);
+  };
+
   return (
     <div className="Accueil Accueil-spa">
       <header className="spa-hero" ref={heroRef}>
-        <div className="spa-hero-bg" aria-hidden="true">
-          <Iridescence
-            color={[0.92, 0.88, 1]}
-            speed={0.5}
-            amplitude={0}
-            mouseReact={false}
-          />
-        </div>
-        <div className="spa-hero-content">
-          <div className="en-tête">
-            <h1 className="hero-name">Fahed ISMAILI ALAOUI</h1>
-            <GradientText
-              className="hero-role-gradient"
-              colors={["#8f00d5", "#f300b6"]}
-              animationSpeed={7}
-              showBorder={false}
-            >
-              Développeur Fullstack
-            </GradientText>
-            <p className="hero-status">
-              <span className="hero-status-dot" aria-hidden="true" />
-              <span className="hero-status-text">
-                En recherche d'alternance · <strong>dès maintenant</strong>
-              </span>
-            </p>
+        {/* Calque réservé au futur motif léopard */}
+        <div className="spa-hero-pattern" aria-hidden="true" />
+
+        <div className="hero-topbar">
+          <a
+            href="/"
+            className="hero-signature"
+            aria-label="Fahed ISMAILI ALAOUI — retour en haut"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTop();
+            }}
+          >
+            <Signature strokeWidth={8} aria-hidden="true" />
+          </a>
+
+          <nav className="hero-nav" aria-label="Navigation principale">
+            <ul className="hero-nav-links">
+              {NAV_LINKS.map((link) => (
+                <li key={link.section}>
+                  <SectionLink section={link.section}>{link.name}</SectionLink>
+                </li>
+              ))}
+            </ul>
+            <SectionLink section="#contact" className="btn btn--m btn--jelly btn--on-violet hero-topbar-cta">
+              Me contacter
+            </SectionLink>
+          </nav>
+
+          <button
+            ref={burgerRef}
+            type="button"
+            className="hero-burger"
+            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={menuOpen}
+            aria-controls="hero-menu"
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+          </button>
+
+          <div ref={menuRef} className="hero-menu-wrap">
+            <Window id="hero-menu" title="MENU.EXE" className="hero-menu" hidden={!menuOpen}>
+              <nav aria-label="Menu mobile" onClick={closeMenuOnLink}>
+                <ul className="hero-menu-links">
+                  {NAV_LINKS.map((link) => (
+                    <li key={link.section}>
+                      <SectionLink section={link.section}>{link.name}</SectionLink>
+                    </li>
+                  ))}
+                </ul>
+                <SectionLink section="#contact" className="btn btn--m btn--jelly hero-menu-cta">
+                  Me contacter
+                </SectionLink>
+              </nav>
+            </Window>
           </div>
         </div>
 
-        <div className="hero-actions">
-          <SectionLink section="#projets" className="hero-cta hero-cta--primary">
-            Voir mes projets
-          </SectionLink>
-          <SectionLink section="#apropos" className="hero-cta hero-cta--secondary">
-            Qui suis-je ?
-          </SectionLink>
-          <SectionLink section="#contact" className="hero-cta hero-cta--secondary">
-            Me contacter
-          </SectionLink>
+        <div className="spa-hero-content">
+          <p className="status-pill hero-status">
+            <span className="status-dot" aria-hidden="true" />
+            <span className="hero-status-long">
+              En recherche de stage, alterné possible · dès maintenant
+            </span>
+            <span className="hero-status-short">
+              Stage (alterné possible) · dès maintenant
+            </span>
+          </p>
+          <h1 className="hero-name">
+            <span>Fahed</span> <span>Ismaili Alaoui</span>
+          </h1>
+          <p className="hero-role">Développeur Fullstack</p>
+          <p className="hero-intro">
+            Jeune dev curieux, nourri d'Internet d'hier, qui livre des projets
+            propres d'aujourd'hui.
+          </p>
+          <div className="hero-actions">
+            <SectionLink section="#projets" className="btn btn--jelly btn--on-violet hero-cta--primary">
+              Voir mes projets
+            </SectionLink>
+            <SectionLink section="#apropos" className="btn btn--white hero-cta--secondary">
+              Qui suis-je ?
+            </SectionLink>
+          </div>
+        </div>
+
+        <div className="hero-portrait">
+          {/* TODO : PNG détouré (contour blanc façon sticker + ombre dure) */}
         </div>
       </header>
 
       <nav
         className={`spa-sticky-nav${navVisible ? " is-visible" : ""}`}
-        aria-label="Navigation principale"
+        aria-label="Navigation rapide"
         aria-hidden={!navVisible}
+        inert={!navVisible}
       >
-        <div className="spa-sticky-nav-inner">
+        <div className="nav-pill">
           {NAV_LINKS.map((link) => (
             <SiteNav key={link.section} section={link.section} name={link.name} />
           ))}
         </div>
       </nav>
 
+      <section id="projets" className="spa-section spa-projects">
+        <h2 data-reveal>Projets à la une</h2>
+        <ProjetsList limit={PREVIEW_COUNT} showFilters={false} />
+        <div className="spa-voir-plus-wrap">
+          <Link to="/projets" className="btn btn--jelly spa-voir-plus">
+            Voir tous les projets
+          </Link>
+        </div>
+      </section>
+
       <section id="apropos" className="spa-section spa-about">
-        <h2>À propos de moi</h2>
+        <h2 data-reveal>À propos de moi</h2>
         <AboutBento />
       </section>
 
-      <section id="projets" className="spa-section spa-projects">
-        <h2>Projets à la une</h2>
-        <ProjetsList limit={PREVIEW_COUNT} showFilters={false} />
-        <Link to="/projets" className="spa-voir-plus">
-          Voir plus
-        </Link>
-      </section>
-
-      <section id="contact" className="spa-section spa-contact">
-        <h2>Contact</h2>
-        <div className="contact-container">
-          <ContactForm />
-          <div className="contact-platforms">
-            <a
-              href="https://www.linkedin.com/in/fahed-ia/"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="LinkedIn"
-            >
-              <img
-                className="contact-platform-logo"
-                src="https://img.icons8.com/fluency/96/linkedin.png"
-                alt="linkedin"
-              />
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com/Fahedoo"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="GitHub"
-            >
-              <img
-                className="contact-platform-logo"
-                src="https://img.icons8.com/glyph-neue/96/github.png"
-                alt="github"
-              />
-              GitHub
-            </a>
-            <a href="mailto:fahedismaili32@gmail.com" title="Email">
-              <img
-                src="https://img.icons8.com/ios-filled/100/1A1A1A/upload-mail.png"
-                alt="mail"
-              />
-              Contactez-moi !
-            </a>
+      <section id="contact" className="spa-contact">
+        <div className="spa-section spa-contact-inner">
+          <h2 data-reveal>Contact</h2>
+          <div className="contact-container">
+            <div className="contact-container-form" data-reveal>
+              <ContactForm />
+            </div>
+            <div className="contact-container-platforms" data-reveal>
+              <ContactPlatforms />
+            </div>
           </div>
         </div>
       </section>
