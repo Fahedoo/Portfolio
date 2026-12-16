@@ -65,10 +65,11 @@ npm run build
 
 Direction artistique « Internet d'hier, projets d'aujourd'hui » (Frutiger Aero / Y2K, version propre et lisible) :
 
-- **Polices** auto-hébergées via `@fontsource` : Bricolage Grotesque (titres), Nunito (texte, boutons), Silkscreen (étiquettes pixel, toujours en majuscules).
+- **Polices** auto-hébergées via `@fontsource` : Bricolage Grotesque (titres), Nunito (texte, boutons), Chakra Petch (tags et badges), Silkscreen (barres de fenêtre et petits labels pixel, toujours en majuscules).
 - **Palette** : encre `#1a1625`, papier `#faf9fc` à grille de points, violets (`#7c3aed`, hero `#9364d7 → #8352ca`) et accents pop rose / ciel / jaune — tous les tokens sont dans `:root` (`src/index.css`).
 - **Principes** : contours encre 2 px, ombres dures décalées sans flou, boutons « jelly », blocs en fenêtres d'OS (`CONTACT.EXE`, `PROJET.EXE`), étiquettes en police pixel ; animations légères (`transform`/`opacity`) et respect de `prefers-reduced-motion`.
-- **Points d'accroche pour la suite** : calques vides `.spa-hero-pattern` (hero) et `.bento-cta-pattern` (carte Disponibilité) pour le futur motif léopard, conteneur `.hero-portrait` pour la photo détourée, keyframes `tw` / `fl` prêtes pour les stickers.
+- **Motif léopard** : tuile en miroir `public/DA/leopard-tile.webp` qui coulisse lentement vers le haut dans `.spa-hero-pattern` (hero, voilé de violet foncé) et `.bento-cta-pattern` (carte Disponibilité) ; figé si `prefers-reduced-motion`.
+- **Points d'accroche pour la suite** : conteneur `.hero-portrait` pour la photo détourée, keyframes `tw` / `fl` prêtes pour les stickers.
 
 ## Responsivité
 

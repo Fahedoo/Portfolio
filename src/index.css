@@ -8,7 +8,8 @@
   /* --- Polices --- */
   --font-heading: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
   --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-pixel: 'Silkscreen', ui-monospace, monospace;
+  --font-pixel: 'Silkscreen', ui-monospace, monospace; /* barres de fenêtre, petits labels */
+  --font-tag: 'Chakra Petch', system-ui, sans-serif;    /* tags, badges */
   --font-mono: var(--font-body);
   --font-display: var(--font-heading);
   --font-sans: var(--font-body);
@@ -381,8 +382,9 @@ img, video, canvas, svg {
   color: var(--ink);
   border: 1.5px solid var(--ink);
   border-radius: 6px;
-  font-family: var(--font-pixel);
-  font-size: 10px;
+  font-family: var(--font-tag);
+  font-weight: 600;
+  font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1.2;
@@ -407,8 +409,9 @@ img, video, canvas, svg {
   color: var(--ink);
   border: var(--stroke) solid var(--ink);
   border-radius: var(--r-tag);
-  font-family: var(--font-pixel);
-  font-size: 11px;
+  font-family: var(--font-tag);
+  font-weight: 600;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1.2;
@@ -467,8 +470,9 @@ img, video, canvas, svg {
   color: var(--ink);
   border: var(--stroke) solid var(--ink);
   border-radius: var(--r-tag);
-  font-family: var(--font-pixel);
-  font-size: 11px;
+  font-family: var(--font-tag);
+  font-weight: 600;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1.2;
@@ -1084,8 +1088,9 @@ img, video, canvas, svg {
   color: var(--ink);
   border: 1.5px solid var(--ink);
   border-radius: 6px;
-  font-family: var(--font-pixel);
-  font-size: 10px;
+  font-family: var(--font-tag);
+  font-weight: 600;
+  font-size: 11px;
   line-height: 1.2;
 }
 
@@ -1356,8 +1361,9 @@ img, video, canvas, svg {
   color: var(--white);
   border: 1.5px solid var(--white);
   border-radius: 6px;
-  font-family: var(--font-pixel);
-  font-size: 10px;
+  font-family: var(--font-tag);
+  font-weight: 600;
+  font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1.2;
@@ -1772,7 +1778,7 @@ img, video, canvas, svg {
 .projet-modal-type {
   --badge-bg: var(--lilac);
   padding: 3px 8px;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .projet-modal-ctas {
@@ -2158,4 +2164,65 @@ html.js [data-reveal].is-revealed {
   }
 
   .IconButton[data-tooltip]::after { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   Motif léopard animé (hero + carte Disponibilité)
+   Tuile en miroir 2×2 (raccord invisible) qui coulisse lentement vers le haut.
+   ========================================================================== */
+.spa-hero-pattern,
+.bento-cta-pattern {
+  --leo-w: 900px;
+  --leo-h: 1600px;
+  --leo-speed: 80s;
+  overflow: hidden;
+}
+
+.bento-cta-pattern {
+  --leo-w: 576px;
+  --leo-h: 1024px;
+  --leo-speed: 60s;
+  border-radius: inherit;
+}
+
+.spa-hero-pattern::before,
+.bento-cta-pattern::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(100% + var(--leo-h));
+  background: url("/DA/leopard-tile.webp") 0 0 / var(--leo-w) var(--leo-h) repeat;
+  animation: leopard-rise var(--leo-speed) linear infinite;
+  will-change: transform;
+}
+
+/* Voile violet foncé : calme les couleurs et garde le texte blanc lisible */
+.spa-hero-pattern::after,
+.bento-cta-pattern::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.spa-hero-pattern::after {
+  background: linear-gradient(90deg, rgba(34, 10, 70, 0.5) 0%, rgba(34, 10, 70, 0.36) 55%, rgba(34, 10, 70, 0.28) 100%);
+}
+
+.bento-cta-pattern::after { background: rgba(34, 10, 70, 0.4); }
+
+@keyframes leopard-rise {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, calc(-1 * var(--leo-h)), 0); }
+}
+
+@media (max-width: 767.98px) {
+  .spa-hero-pattern {
+    --leo-w: 648px;
+    --leo-h: 1152px;
+    --leo-speed: 70s;
+  }
+
+  .spa-hero-pattern::after { background: rgba(34, 10, 70, 0.45); }
 }
