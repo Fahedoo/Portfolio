@@ -2174,14 +2174,14 @@ html.js [data-reveal].is-revealed {
 .bento-cta-pattern {
   --leo-w: 900px;
   --leo-h: 1600px;
-  --leo-speed: 80s;
+  --leo-speed: 130s;
   overflow: hidden;
 }
 
 .bento-cta-pattern {
   --leo-w: 576px;
   --leo-h: 1024px;
-  --leo-speed: 60s;
+  --leo-speed: 100s;
   border-radius: inherit;
 }
 
@@ -2221,7 +2221,7 @@ html.js [data-reveal].is-revealed {
   .spa-hero-pattern {
     --leo-w: 648px;
     --leo-h: 1152px;
-    --leo-speed: 70s;
+    --leo-speed: 115s;
   }
 
   .spa-hero-pattern::after { background: rgba(34, 10, 70, 0.45); }
