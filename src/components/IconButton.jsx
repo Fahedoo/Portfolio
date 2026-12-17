@@ -1,40 +1,16 @@
-import React from "react";
-
-export default function IconButton({
-  href,
-  imgSrc,
-  label,
-  bgColorLight,
-  bgColorDark,
-  borderColorLight,
-  borderColorDark,
-  textColorLight,
-  textColorDark,
-  tooltip, // nouveau
-}) {
+// Tag compétence : lien externe + infobulle. Fond = bgColorLight (src/data/tags.js).
+export default function IconButton({ href, imgSrc, label, bgColorLight, tooltip }) {
   return (
     <a
       href={href}
       className="IconButton"
-      data-tooltip={tooltip || label} // pour la bulle stylée
-      title={tooltip || label}        // fallback natif
-      style={{
-        display: "inline-flex",
-        gap: "0.5rem",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "0.4rem 1rem",
-        borderRadius: "9999px",
-        border: `1px solid ${borderColorLight}`,
-        backgroundColor: bgColorLight,
-        color: textColorLight,
-        textDecoration: "none",
-        transition: "transform 0.2s",
-      }}
-      onMouseOver={e => (e.currentTarget.style.transform = "scale(1.05)")}
-      onMouseOut={e => (e.currentTarget.style.transform = "scale(1)")}
+      data-tooltip={tooltip || label}
+      title={tooltip || label}
+      style={bgColorLight ? { "--tag-bg": bgColorLight } : undefined}
     >
-      <img src={imgSrc} alt={label} />
+      {imgSrc && (
+        <img src={imgSrc} alt="" width={16} height={16} loading="lazy" decoding="async" />
+      )}
       <span>{label}</span>
     </a>
   );

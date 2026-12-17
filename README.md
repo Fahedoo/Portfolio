@@ -19,6 +19,7 @@ Le site peut encore être perfectionné et je compte bien lui apporter des amél
 - Vite
 - React Router
 - EmailJS pour le formulaire de contact
+- Fontsource pour les polices auto-hébergées
 - Vercel pour le déploiement
 
 ## Configuration du projet
@@ -58,19 +59,26 @@ npm run build
 - `src/components/` - Composants réutilisables
 - `src/pages/` - Pages de l'application
 - `src/data/` - Données statiques (projets, tags)
-- `src/assets/` - Images et ressources, aussi placés dans le répertoire `public/`
+- `public/` - Images, polices et fichiers servis tels quels (CV, visuels de projets, portraits)
+
+## Design
+
+Direction artistique « Internet d'hier, projets d'aujourd'hui » (Frutiger Aero / Y2K, version propre et lisible) :
+
+- **Polices** auto-hébergées via `@fontsource` : Bricolage Grotesque (titres), Nunito (texte, boutons), Chakra Petch (tags et badges), Silkscreen (barres de fenêtre et petits labels pixel, toujours en majuscules).
+- **Palette** : encre `#1a1625`, papier `#faf9fc` à grille de points, violets (`#7c3aed`, hero `#9364d7 → #8352ca`) et accents pop rose / ciel / jaune — tous les tokens sont dans `:root` (`src/index.css`).
+- **Principes** : contours encre 2 px, ombres dures décalées sans flou, boutons « jelly », blocs en fenêtres d'OS (`CONTACT.EXE`, `PROJET.EXE`), étiquettes en police pixel ; animations légères (`transform`/`opacity`) et respect de `prefers-reduced-motion`.
+- **Motif léopard** : tuile en miroir `public/DA/leopard-tile.webp` qui coulisse lentement vers le haut dans `.spa-hero-pattern` (hero, voilé de violet foncé) et `.bento-cta-pattern` (carte Disponibilité) ; figé si `prefers-reduced-motion`.
+- **Points d'accroche pour la suite** : conteneur `.hero-portrait` pour la photo détourée, keyframes `tw` / `fl` prêtes pour les stickers.
 
 ## Responsivité
 
-Le site est responsive et s'adapte des mobiles aux grands écrans :
+Mobile-first, vérifié à 390, 768 et 1440 px :
 
-- Typographies et éléments clés utilisent des tailles fluides via `clamp()`.
-- Les images/vidéos sont fluides (`max-width: 100%`).
-- Les sections cartes (projets, détails) se réorganisent en colonne sous 900px.
-- La page d'accueil empile les nuages et réduit la taille sur mobiles (<768px).
-- Les cartes projets redimensionnent leur largeur avec `clamp(210px, 43vw, 250px)`.
-
-Breakpoints principaux : 1024px, 900px et 768px (+ ajustements à 520px).
+- Titres fluides via `clamp()`, images et vidéos fluides (`max-width: 100%`).
+- Sous 768 px : navigation du hero remplacée par un menu burger (`MENU.EXE`), boutons empilés, sections en une colonne.
+- Projets : 1 colonne en mobile, 2 en tablette, 3 dès 1024 px ; toutes les cartes ont la même hauteur.
+- À propos et Contact passent sur plusieurs colonnes à partir de 900 px.
 
 ## Contact
 

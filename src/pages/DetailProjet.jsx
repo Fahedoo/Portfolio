@@ -1,7 +1,7 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 import projets from "../data/projets";
-import Nuage from "../components/Nuage";
+import SiteNav from "../components/SiteNav";
 import Tag from "../components/Tag";
 import Carousel from "../components/Carousel";
 
@@ -14,7 +14,7 @@ export default function ProjetDetail() {
 
   return (
     <div className="Projet_Detail">
-      <Nuage retour="/projets" />
+      <SiteNav retour="/projets" />
       <div className="projet-detail-opaque">
         <div className="projet-detail-grid">
           <div className="projet-detail-carousel">
@@ -47,16 +47,28 @@ export default function ProjetDetail() {
               <strong>Date :</strong> {projet.date}
             </div>
             <div className="projet-detail-desc">
-              {Array.isArray(projet.descriptionLongue)
-                ? projet.descriptionLongue.map((p, i) => <p key={i}>{p}</p>)
-                : <p>{projet.descriptionLongue}</p>
-              }
+              {projet.accroche && <p><strong>{projet.accroche}</strong></p>}
+              {(projet.resume ?? []).map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
             </div>
-            {projet.lien && (
+            {(projet.lien || projet.lienRepo || projet.lienFigma) && (
               <div className="projet-detail-link">
-                <a href={projet.lien} target="_blank" rel="noopener noreferrer">
-                  Accéder au projet
-                </a>
+                {projet.lien && (
+                  <a href={projet.lien} target="_blank" rel="noopener noreferrer">
+                    {projet.lienLabel || "Accéder au projet"}
+                  </a>
+                )}
+                {projet.lienRepo && (
+                  <a href={projet.lienRepo} target="_blank" rel="noopener noreferrer">
+                    {projet.lienRepoLabel || "Voir le répertoire"}
+                  </a>
+                )}
+                {projet.lienFigma && (
+                  <a href={projet.lienFigma} target="_blank" rel="noopener noreferrer">
+                    {projet.lienFigmaLabel || "Voir le design"}
+                  </a>
+                )}
               </div>
             )}
           </div>
